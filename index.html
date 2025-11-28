@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <h1 class="site-header__logo" id="site-logo">JSON Blog</h1>
+        <nav class="site-header__nav">
+          <!-- Пока пусто, но логотип всегда ведёт на главную (сделаем в JS) -->
+        </nav>
+      </div>
+    </header>
+
+    <main class="layout">
+      <!-- Верхняя панель: форма создания поста + фильтры и поиск -->
+      <section class="controls">
+        <!-- Форма создания нового поста -->
+        <form class="new-post" id="new-post-form">
+          <h2 class="new-post__title">Создать новый пост</h2>
+
+          <div class="new-post__field">
+            <label for="new-post-title">Заголовок</label>
+            <input
+              type="text"
+              id="new-post-title"
+              name="title"
+              placeholder="Введите заголовок поста"
+              required
+            />
+          </div>
+
+          <div class="new-post__field">
+            <label for="new-post-body">Текст поста</label>
+            <textarea
+              id="new-post-body"
+              name="body"
+              rows="4"
+              placeholder="Напишите текст поста"
+              required
+            ></textarea>
+          </div>
+
+          <div class="new-post__field">
+            <label for="new-post-author">Автор</label>
+            <!-- опции авторов подставим из /users в JS -->
+            <select id="new-post-author" name="userId" required>
+              <option value="">Выберите автора</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn--primary">
+            Опубликовать пост
+          </button>
+        </form>
+
+        <!-- Фильтры и поиск -->
+        <div class="filters">
+          <div class="filters__group">
+            <label for="search-input">Поиск по постам</label>
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Искать по заголовку и тексту..."
+            />
+          </div>
+
+          <div class="filters__group">
+            <label for="author-filter">Фильтр по автору</label>
+            <select id="author-filter">
+              <option value="">Все авторы</option>
+              <!-- остальные опции добавим из /users -->
+            </select>
+          </div>
+
+          <button type="button" class="btn btn--ghost" id="reset-filters">
+            Сбросить фильтр
+          </button>
+        </div>
+      </section>
+
+      <!-- Лента постов -->
+      <section class="posts-view" id="posts-view">
+        <h2 class="section-title">Лента постов</h2>
+        <div class="posts-list" id="posts-list">
+          <!-- Карточки постов будут добавляться здесь через JS -->
+
+          <!-- Placeholder, когда ещё нет данных -->
+          <div class="placeholder" id="posts-placeholder">
+            Загрузка постов...
+          </div>
+        </div>
+      </section>
+
+      <!-- Страница отдельного поста (по умолчанию скрыта) -->
+      <section class="post-detail hidden" id="post-detail">
+        <button
+          type="button"
+          class="btn btn--ghost post-detail__back"
+          id="back-to-list"
+        >
+          ← Назад к ленте
+        </button>
+
+        <article class="post-detail__card">
+          <h2 class="post-detail__title" id="detail-title">
+            <!-- Заголовок поста -->
+          </h2>
+
+          <p class="post-detail__meta">
+            Автор: <span id="detail-author"></span>
+          </p>
+
+          <p class="post-detail__body" id="detail-body">
+            <!-- Полный текст поста -->
+          </p>
+
+          <h3 class="post-detail__comments-title">Комментарии</h3>
+          <ul class="comments-list" id="comments-list">
+            <!-- Комментарии к посту: имя + текст (JS) -->
+          </ul>
+        </article>
+      </section>
+    </main>
+  </body>
+  <script src="script.js"></script>
+</html>

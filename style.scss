@@ -1,0 +1,403 @@
+$bg-body: #0f172a;
+$bg-card: #111827;
+$bg-elevated: #020617;
+$accent: #38bdf8;
+$accent-soft: rgba(56, 189, 248, 0.1);
+$text-main: #e5e7eb;
+$text-muted: #9ca3af;
+$border-soft: rgba(148, 163, 184, 0.25);
+$radius-lg: 16px;
+$radius-md: 10px;
+$transition-fast: 0.2s ease;
+
+// ============= ГЛОБАЛЬНЫЕ СТИЛИ =============
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #1f2933 0, #020617 45%, #000 100%);
+  color: $text-main;
+}
+
+.hidden {
+  display: none !important;
+}
+
+// ============= ШАПКА =============
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(2, 6, 23, 0.9);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid $border-soft;
+
+  &__inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__logo {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    color: $accent;
+
+    &:hover {
+      text-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+  }
+}
+
+// ============= ОСНОВНОЙ ЛЕЙАУТ =============
+.layout {
+  max-width: 1100px;
+  margin: 20px auto 40px;
+  padding: 0 20px 40px;
+}
+
+// ============= КНОПКИ =============
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color $transition-fast, color $transition-fast,
+    border-color $transition-fast, transform $transition-fast;
+  white-space: nowrap;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--primary {
+    background: $accent;
+    color: #020617;
+    border-color: transparent;
+
+    &:hover {
+      background: lighten($accent, 5%);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $text-main;
+    border-color: $border-soft;
+
+    &:hover {
+      background: rgba(15, 23, 42, 0.9);
+      border-color: $accent;
+    }
+  }
+}
+
+// ============= ПАНЕЛЬ УПРАВЛЕНИЯ (ФОРМА + ФИЛЬТРЫ) =============
+.controls {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 24px;
+  margin-bottom: 32px;
+
+  @media (max-width: 900px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// ============= ФОРМА НОВОГО ПОСТА =============
+.new-post {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: 20px 20px 18px;
+  border: 1px solid $border-soft;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+
+  &__title {
+    margin: 0 0 14px;
+    font-size: 18px;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+
+    label {
+      font-size: 13px;
+      color: $text-muted;
+    }
+
+    input,
+    textarea,
+    select {
+      background: $bg-elevated;
+      border-radius: $radius-md;
+      border: 1px solid $border-soft;
+      padding: 8px 10px;
+      font-size: 14px;
+      color: $text-main;
+      outline: none;
+      transition: border-color $transition-fast, box-shadow $transition-fast,
+        background-color $transition-fast;
+
+      &:focus {
+        border-color: $accent;
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+      }
+
+      &::placeholder {
+        color: $text-muted;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+  }
+
+  .btn {
+    margin-top: 4px;
+  }
+}
+
+// ============= ФИЛЬТРЫ + ПОИСК =============
+.filters {
+  background: $bg-card;
+  border-radius: $radius-lg;
+  padding: 16px 18px;
+  border: 1px solid $border-soft;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+
+  &__group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      font-size: 13px;
+      color: $text-muted;
+    }
+
+    input,
+    select {
+      background: $bg-elevated;
+      border-radius: $radius-md;
+      border: 1px solid $border-soft;
+      padding: 8px 10px;
+      font-size: 14px;
+      color: $text-main;
+      outline: none;
+      transition: border-color $transition-fast, box-shadow $transition-fast,
+        background-color $transition-fast;
+
+      &:focus {
+        border-color: $accent;
+        box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.4);
+      }
+    }
+  }
+
+  #reset-filters {
+    align-self: flex-start;
+    margin-top: 4px;
+  }
+}
+
+// ============= ЛЕНТА ПОСТОВ =============
+.section-title {
+  margin: 0 0 14px;
+  font-size: 20px;
+}
+
+.posts-view {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: $radius-lg;
+  padding: 18px 18px 20px;
+  border: 1px solid $border-soft;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+}
+
+.posts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.placeholder {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 20px;
+  border-radius: $radius-md;
+  background: $accent-soft;
+  color: $text-muted;
+  font-size: 14px;
+}
+
+// Пример стилей для будущих карточек постов (когда будешь добавлять через JS)
+.post-card {
+  background: $bg-elevated;
+  border-radius: $radius-md;
+  padding: 14px 14px 12px;
+  border: 1px solid rgba(15, 23, 42, 0.9);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 8px;
+  margin-top: auto;
+  cursor: pointer;
+  transition: transform $transition-fast, box-shadow $transition-fast,
+    border-color $transition-fast, background-color $transition-fast;
+  .read-more {
+    margin-top: auto;
+    align-self: center;
+    display: block;
+    width: 60%;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.9);
+    border-color: $accent;
+    background-color: #020617;
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  &__meta {
+    font-size: 13px;
+    color: $text-muted;
+  }
+
+  &__excerpt {
+    font-size: 14px;
+    color: $text-main;
+  }
+
+  &__footer {
+    margin-top: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: $text-muted;
+  }
+
+  &__comments-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
+// ============= ДЕТАЛЬНЫЙ ПОСТ =============
+.post-detail {
+  margin-top: 24px;
+
+  &__back {
+    margin-bottom: 12px;
+  }
+
+  &__card {
+    background: $bg-card;
+    border-radius: $radius-lg;
+    padding: 20px 20px 18px;
+    border: 1px solid $border-soft;
+    box-shadow: 0 18px 45px rgba(15, 23, 42, 0.9);
+  }
+
+  &__title {
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  &__meta {
+    margin: 0 0 14px;
+    font-size: 14px;
+    color: $text-muted;
+  }
+
+  &__body {
+    margin: 0 0 18px;
+    font-size: 15px;
+  }
+
+  &__comments-title {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+}
+
+.comments-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  li {
+    background: $bg-elevated;
+    border-radius: $radius-md;
+    padding: 10px 12px;
+    border: 1px solid $border-soft;
+    font-size: 13px;
+
+    .comment-author {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .comment-body {
+      color: $text-main;
+    }
+  }
+}
+.comment {
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: $radius-md;
+  background: $bg-elevated;
+  border: 1px solid $border-soft;
+  color: #ffffff;
+}
+.comment-name {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 300;
+}
+.comment-email {
+  margin: 0 0 6px;
+  font-size: 12px;
+}
+.comment-body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
