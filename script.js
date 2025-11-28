@@ -195,13 +195,20 @@ function openPostDetail(postId, posts, users, comments) {
 // Дополнительные функции (фильтрация, поиск, создание постов) будут добавлены здесь
 function populateAuthorFilter(users) {
   const authorSelect = document.getElementById("author-filter");
+  const createSelect = document.getElementById("new-post-author");
+
   authorSelect.innerHTML = '<option value="">Все авторы</option>';
+  createSelect.innerHTML =
+    '<option value="" disabled selected>Выберите автора</option>';
 
   users.forEach((user) => {
     const option = document.createElement("option");
     option.value = user.id;
     option.textContent = user.name;
     authorSelect.appendChild(option);
+
+    const option2 = option.cloneNode(true);
+    createSelect.appendChild(option2);
   });
 }
 
@@ -246,4 +253,23 @@ searchInput.addEventListener("input", () => {
   );
   renderPosts(filteredPosts, window.allUsers, window.allComments);
   setupReadMoreButtons(filteredPosts, window.allUsers, window.allComments);
+});
+// создание нового поста
+const newPostForm = document.getElementById("new-post-form");
+newPostForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const titleInput = document.getElementById("new-post-title");
+  const bodyInput = document.getElementById("new-post-body");
+  const authorSelect = document.getElementById("new-post-author");
+  const newPost = {
+    userId: Number(authorSelect.value),
+    id: window.allPosts.length + 1,
+    title: titleInput.value,
+    body: bodyInput.value,
+  };
+  window.allPosts.unshift(newPost);
+  renderPosts(window.allPosts, window.allUsers, window.allComments);
+  setupReadMoreButtons(window.allPosts, window.allUsers, window.allComments);
+  newPostForm.reset();
+  populateAuthorFilter(window.allUsers);
 });
