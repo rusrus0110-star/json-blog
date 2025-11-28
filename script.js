@@ -84,6 +84,10 @@ async function fetchData() {
 async function initializeApp() {
   const data = await fetchData();
   // Инициализация приложения с полученными данными
+  window.allPosts = data.posts; // сохраняем данные глобально для доступа из других функций
+  window.allUsers = data.users;
+  window.allComments = data.comments;
+  populateAuthorFilter(window.allUsers);
 
   if (!data) return;
   console.log("все данные загружены!", data);
@@ -187,3 +191,59 @@ function openPostDetail(postId, posts, users, comments) {
     document.getElementById("posts-view").classList.remove("hidden");
   });
 }
+
+// Дополнительные функции (фильтрация, поиск, создание постов) будут добавлены здесь
+function populateAuthorFilter(users) {
+  const authorSelect = document.getElementById("author-filter");
+  authorSelect.innerHTML = '<option value="">Все авторы</option>';
+
+  users.forEach((user) => {
+    const option = document.createElement("option");
+    option.value = user.id;
+    option.textContent = user.name;
+    authorSelect.appendChild(option);
+  });
+}
+
+const authorSelect = document.getElementById("author-filter");
+authorSelect.addEventListener("change", (e) => {
+  const selectedAuthorId = authorSelect.value;
+
+  if (!selectedAuthorId) {
+    renderPosts(window.allPosts, window.allUsers, window.allComments);
+    setupReadMoreButtons(window.allPosts, window.allUsers, window.allComments);
+    return;
+  }
+  const filteredPosts = window.allPosts.filter(
+    (post) => post.userId === Number(selectedAuthorId)
+  );
+  renderPosts(filteredPosts, window.allUsers, window.allComments);
+  setupReadMoreButtons(filteredPosts, window.allUsers, window.allComments);
+});
+//reset filter
+const resetFilterBtn = document.getElementById("reset-filters");
+resetFilterBtn.addEventListener("click", () => {
+  authorSelect.value = "";
+  searchInput.value = "";
+  renderPosts(window.allPosts, window.allUsers, window.allComments);
+  setupReadMoreButtons(window.allPosts, window.allUsers, window.allComments);
+});
+//поиск по постам
+const searchInput = document.getElementById("search-input");
+searchInput.addEventListener("input", () => {
+  const query = searchInput.value.toLowerCase();
+  const selectedAuthorId = authorSelect.value;
+  let filteredPosts = window.allPosts;
+  if (selectedAuthorId) {
+    filteredPosts = filteredPosts.filter(
+      (post) => post.userId === Number(selectedAuthorId)
+    );
+  }
+  filteredPosts = filteredPosts.filter(
+    (post) =>
+      post.title.toLowerCase().includes(query) ||
+      post.body.toLowerCase().includes(query)
+  );
+  renderPosts(filteredPosts, window.allUsers, window.allComments);
+  setupReadMoreButtons(filteredPosts, window.allUsers, window.allComments);
+});
